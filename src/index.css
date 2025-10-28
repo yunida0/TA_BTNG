@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        line-height: 1.6;
+        background: linear-gradient(to bottom, #0f172a, #1e293b);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    #root {
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #0f172a, #1e293b);
+    }
+}
+
+/* Full-width background sections */
+.full-width-section {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+/* Responsive grid adjustments */
+.responsive-grid {
+    @apply grid;
+}
+
+@media (min-width: 1024px) {
+    .responsive-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive text adjustments */
+.responsive-text {
+    @apply text-base;
+}
+
+@media (min-width: 640px) {
+    .responsive-text {
+        @apply text-lg;
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-text {
+        @apply text-xl;
+    }
+}
+
+/* Mobile-friendly padding */
+.mobile-safe {
+    @apply px-4;
+}
+
+/* Prevent overflow */
+.overflow-safe {
+    overflow-x: hidden;
+}
+
+/* Section-specific positioning - now using regular document flow since we separated background */
+#home, #about, #tools, #portfolio, #contact {
+    position: relative;
+}
+
+/* Shimmer animation for creative effects */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.animate-shimmer {
+    animation: shimmer 8s infinite linear;
+}
+
+@layer components {
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #6366f1, #ec4899);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #4f46e5, #db2777);
+    }
+
+    /* Glassmorphism effect */
+    .glass {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* 3D Perspective for carousel */
+    .perspective-1000 {
+        perspective: 1000px;
+        -webkit-perspective: 1000px;
+        transform-style: preserve-3d;
+        -webkit-transform-style: preserve-3d;
+    }
+}
